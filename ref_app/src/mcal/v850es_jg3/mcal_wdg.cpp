@@ -6,22 +6,15 @@
 //
 
 #include <mcal_wdg.h>
-
-#include <cstdint>
-
-#define WDTM2 (*(volatile uint8_t*)(0xFFFFF6D0ul))
-#define WDTE  (*(volatile uint8_t*)(0xFFFFF6D1ul))
-#define RCM   (*(volatile uint8_t*)(0xFFFFF80Cul))
+#include <mcal_reg.h>
 
 auto mcal::wdg::init(const config_type*) -> void
 {
-  WDTE  = 0xAC;
-  RCM   = 1;
-  WDTM2 = 0;
-}
+  // Disable the watchdog timer.
 
-auto mcal::wdg::secure::trigger() -> void
-{
+  mcal::reg::reg_access_static<std::uint32_t, std::uint8_t, mcal::reg::wdte,  std::uint8_t { UINT8_C(0xAC) }>::reg_set();
+  mcal::reg::reg_access_static<std::uint32_t, std::uint8_t, mcal::reg::rcm,   std::uint8_t { UINT8_C(1) }>::reg_set();
+  mcal::reg::reg_access_static<std::uint32_t, std::uint8_t, mcal::reg::wdtm2, std::uint8_t { UINT8_C(0) }>::reg_set();
 }
 
 extern "C"

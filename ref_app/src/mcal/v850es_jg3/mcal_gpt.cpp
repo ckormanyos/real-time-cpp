@@ -6,13 +6,8 @@
 //
 
 #include <mcal_gpt.h>
+#include <mcal_reg.h>
 #include <util/utility/util_attribute.h>
-
-#include <cstdint>
-
-#define TM0CTL0  (*(volatile uint8_t*)0xFFFFF690ul)
-#define TM0CMP0  (*(volatile uint16_t*)0xFFFFF694ul)
-#define TM0EQIC0 (*(volatile uint8_t*)0xFFFFF150ul)
 
 namespace
 {
@@ -31,11 +26,11 @@ namespace
 
 auto mcal::gpt::init(const config_type*) -> void
 {
-  /* configure the TMM0 timer */
-  TM0CTL0  = 0;
-  TM0CMP0  = 5120 - 1; // (256/1000)ms interrupt
-  TM0EQIC0 = 7;
-  TM0CTL0  = 0x80;
+  // Configure the TMM0 timer.
+  mcal::reg::reg_access_static<std::uint32_t, std::uint8_t,  mcal::reg::tm0ctl0,  std::uint8_t  { UINT8_C(0) }>::reg_set();
+  mcal::reg::reg_access_static<std::uint32_t, std::uint16_t, mcal::reg::tm0cmp0,  std::uint16_t { UINT16_C(5120) - UINT16_C(1) }>::reg_set();
+  mcal::reg::reg_access_static<std::uint32_t, std::uint8_t,  mcal::reg::tm0eqic0, std::uint8_t  { UINT8_C(7) }>::reg_set();
+  mcal::reg::reg_access_static<std::uint32_t, std::uint8_t,  mcal::reg::tm0ctl0,  std::uint8_t  { UINT8_C(0x80) }>::reg_set();
 
   // Set the is-initialized indication flag.
   gpt_is_initialized() = true;
@@ -68,10 +63,10 @@ auto mcal::gpt::secure::get_time_elapsed() -> value_type
 }
 
 extern "C"
-__attribute__((interrupt)) void timer_isr(void);
+void timer_isr(void) ATTRIBUTE(interrupt);
 
 extern "C"
-__attribute__((interrupt)) void timer_isr(void)
+void timer_isr(void)
 {
   mcal_gpt_system_tick = static_cast<mcal::gpt::value_type>(mcal_gpt_system_tick + 0x100U);
 }

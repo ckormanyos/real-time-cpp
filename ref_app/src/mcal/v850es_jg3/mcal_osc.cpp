@@ -5,22 +5,22 @@
 //  or copy at http://www.boost.org/LICENSE_1_0.txt)
 //
 
+#include <mcal_cpu.h>
 #include <mcal_osc.h>
-
-#include <cstdint>
-
-#define PLLCTL   (*(volatile uint8_t*)0xFFFFF82Cul)
-#define PLLLOCKR (*(volatile uint8_t*)0xFFFFF824ul)
-#define PCC      (*(volatile uint8_t*)0xFFFFF828ul)
-#define PRCMD    (*(volatile uint8_t*)0xFFFFF1FCul)
+#include <mcal_reg.h>
 
 auto mcal::osc::init(const config_type*) -> void
 {
-  /* enable the PLL (20MHz) */
-  PRCMD  = 0;
-  PCC    = 0;
-  PLLCTL = 3;
-  while(PLLLOCKR);
+  // Enable the PLL for 20MHz operation.
+
+  mcal::reg::reg_access_static<std::uint32_t, std::uint8_t,  mcal::reg::prcmd,  std::uint8_t  { UINT8_C(0) }>::reg_set();
+  mcal::reg::reg_access_static<std::uint32_t, std::uint8_t,  mcal::reg::pcc,    std::uint8_t  { UINT8_C(0) }>::reg_set();
+  mcal::reg::reg_access_static<std::uint32_t, std::uint8_t,  mcal::reg::pllctl, std::uint8_t  { UINT8_C(3) }>::reg_set();
+
+  while(mcal::reg::reg_access_static<std::uint32_t, std::uint8_t,  mcal::reg::lockr>::reg_get() != std::uint8_t { UINT8_C(0) })
+  {
+    mcal::cpu::nop();
+  }
 }
 
 extern "C"

@@ -19,6 +19,8 @@
 // 
 // ***************************************************************************************
 
+#include <util/utility/util_attribute.h>
+
 #include <stdint.h>
 
 //=========================================================================================
@@ -62,7 +64,7 @@ static void Startup_RunApplication(void);
 //=========================================================================================
 // Extern function prototype
 //=========================================================================================
-int main() __attribute__((used,noinline));
+int main() ATTRIBUTE(used,noinline);
 
 //-----------------------------------------------------------------------------------------
 /// \brief  Startup_Init function
@@ -81,7 +83,6 @@ void Startup_Init(void)
 
   /* Run the main application */
   Startup_RunApplication();
-
 }
 
 //-----------------------------------------------------------------------------------------
@@ -149,13 +150,13 @@ static void Startup_InitCtors(void)
 //-----------------------------------------------------------------------------------------
 static void Startup_RunApplication(void)
 {
-  /* check the weak function */
-  if((uintptr_t)&main != 0)
-  {
-    /* Call the main function */
-    main();
-  }
+  /* Call the main function */
+  (void) main();
 
-  /* Catch unexpected exit from main or if main does not exist */
-  for(;;);
+  /* Catch an unexpected exit from main. */
+  {
+    extern void mcal_cpu_nop();
+
+    for(;;) { mcal_cpu_nop(); }
+  }
 }

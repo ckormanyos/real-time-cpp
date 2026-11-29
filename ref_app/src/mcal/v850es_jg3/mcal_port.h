@@ -16,6 +16,7 @@
 
       void init(const config_type*);
 
+      // TBD: Make at least a partial generic port pin driver.
       class port_pin
       {
       public:
