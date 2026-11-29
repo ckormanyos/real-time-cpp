@@ -7,32 +7,29 @@
 
 #include <mcal_led.h>
 #include <mcal_led/mcal_led_boolean_state_base.h>
-
-#include <cstdint>
+#include <mcal_reg.h>
 
 class led_v850es_jg3_starter : public mcal::led::led_boolean_state_base
 {
-private:
-  using base_class_type = mcal::led::led_boolean_state_base;
-
-  static constexpr std::uintptr_t PM3L { 0xFFFFF426ul };
-  static constexpr std::uintptr_t P3L  { 0xFFFFF406ul };
-
 public:
   led_v850es_jg3_starter() noexcept
   {
     // Initialize the LED port pin
     // to output high (LED off).
-    *(volatile uint8_t*) P3L  |= (uint8_t)(1u << 6);
-    *(volatile uint8_t*) PM3L &= (uint8_t)~(1u << 6);
+    mcal::reg::reg_access_static<std::uint32_t, std::uint8_t, mcal::reg::p3l,  std::uint8_t { UINT8_C(6) }>::bit_set();
+    mcal::reg::reg_access_static<std::uint32_t, std::uint8_t, mcal::reg::pm3l, std::uint8_t { UINT8_C(6) }>::bit_clr();
   }
 
   auto toggle() noexcept -> void override
   {
     // Toggle the LED port pin.
-    *(volatile uint8_t*) P3L  ^= (uint8_t)(1u << 6);
+    mcal::reg::reg_access_static<std::uint32_t, std::uint8_t, mcal::reg::p3l,  std::uint8_t { UINT8_C(6) }>::bit_xor();
 
-    base_class_type::toggle();
+    {
+      using base_class_type = led_boolean_state_base;
+
+      base_class_type::toggle();
+    }
   }
 };
 

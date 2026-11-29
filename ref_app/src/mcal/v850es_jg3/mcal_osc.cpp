@@ -7,22 +7,17 @@
 
 #include <mcal_cpu.h>
 #include <mcal_osc.h>
-
-#include <cstdint>
+#include <mcal_reg.h>
 
 auto mcal::osc::init(const config_type*) -> void
 {
-  constexpr std::uintptr_t PLLCTL   { 0xFFFFF82CUL };
-  constexpr std::uintptr_t PLLLOCKR { 0xFFFFF824UL };
-  constexpr std::uintptr_t PCC      { 0xFFFFF828UL };
-  constexpr std::uintptr_t PRCMD    { 0xFFFFF1FCUL };
+  // Enable the PLL for 20MHz operation.
 
-  /* enable the PLL (20MHz) */
-  *(volatile uint8_t*) PRCMD  = 0;
-  *(volatile uint8_t*) PCC    = 0;
-  *(volatile uint8_t*) PLLCTL = 3;
+  mcal::reg::reg_access_static<std::uint32_t, std::uint8_t,  mcal::reg::prcmd,  std::uint8_t  { UINT8_C(0) }>::reg_set();
+  mcal::reg::reg_access_static<std::uint32_t, std::uint8_t,  mcal::reg::pcc,    std::uint8_t  { UINT8_C(0) }>::reg_set();
+  mcal::reg::reg_access_static<std::uint32_t, std::uint8_t,  mcal::reg::pllctl, std::uint8_t  { UINT8_C(3) }>::reg_set();
 
-  while(*(volatile uint8_t*) PLLLOCKR != std::uint8_t { UINT8_C(0) })
+  while(mcal::reg::reg_access_static<std::uint32_t, std::uint8_t,  mcal::reg::lockr>::reg_get() != std::uint8_t { UINT8_C(0) })
   {
     mcal::cpu::nop();
   }

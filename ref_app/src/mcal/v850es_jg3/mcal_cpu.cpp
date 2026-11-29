@@ -7,6 +7,9 @@
 
 #include <mcal_cpu.h>
 
-void mcal::cpu::init()
+extern "C" auto mcal_cpu_nop() -> void;
+
+extern "C" auto mcal_cpu_nop() -> void
 {
+  mcal::cpu::nop();
 }

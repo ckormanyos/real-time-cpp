@@ -24,7 +24,8 @@ TGT_ALLFLAGS  = -O2                                            \
                 -falign-functions=4                            \
                 -fomit-frame-pointer                           \
                 -finline-functions                             \
-                -finline-limit=32
+                -finline-limit=32                              \
+                --specs=nosys.specs
 
 TGT_CFLAGS    = -std=c23                                       \
                 -Wunsuffixed-float-constants                   \

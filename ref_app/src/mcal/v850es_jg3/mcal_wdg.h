@@ -18,7 +18,7 @@
 
       struct secure final
       {
-        static void trigger();
+        static void trigger() { }
       };
     }
   }
