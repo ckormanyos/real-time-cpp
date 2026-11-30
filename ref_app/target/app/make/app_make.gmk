@@ -271,6 +271,7 @@ GCCFLAGS    = -gdwarf-4                         \
 
 CFLAGS      = $(GCCFLAGS)                       \
               $(TGT_CFLAGS)                     \
+              -Wunsuffixed-float-constants      \
               -x c
 
 CXXFLAGS    = $(GCCFLAGS)                       \
@@ -403,7 +404,7 @@ ifeq ($(TGT_SUFFIX),elf)
 	@-$(ECHO) +++ creating srec module: $(APP).s19
 	@-$(OBJCOPY) $(APP).$(TGT_SUFFIX) -O srec $(APP).s19
 	@-$(ECHO) +++ creating disassembly listing: $(APP)_disassembly.txt
-	@-$(OBJDUMP) -D $(APP).$(TGT_SUFFIX) > $(APP)_disassembly.txt
+	@-$(OBJDUMP) -d $(APP).$(TGT_SUFFIX) > $(APP)_disassembly.txt
 else
 	@-$(ECHO) +++ creating hex module disabled for non-ELF absolute objet file.
 endif

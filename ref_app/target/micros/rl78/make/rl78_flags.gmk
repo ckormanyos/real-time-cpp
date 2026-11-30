@@ -21,7 +21,6 @@ TGT_ALLFLAGS  = -Os                                            \
                 -fno-inline-functions
 
 TGT_CFLAGS    = -std=c11                                       \
-                -Wunsuffixed-float-constants                   \
                 $(TGT_ALLFLAGS)
 
 TGT_CXXFLAGS  = -std=c++20                                     \

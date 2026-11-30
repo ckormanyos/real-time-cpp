@@ -195,7 +195,10 @@ namespace local
     if(   (!callable_function)
        || (callable_function(3) != 7)
        || (copied_function(5) != 9)
-       || (copied_function.target<decltype(offset_callable)>() == nullptr))
+       #if defined(__cpp_rtti)
+       || (copied_function.target<decltype(offset_callable)>() == nullptr)
+       #endif
+       )
     {
       return false;
     }

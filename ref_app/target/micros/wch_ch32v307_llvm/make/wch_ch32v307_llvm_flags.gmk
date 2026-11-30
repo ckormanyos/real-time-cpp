@@ -1,4 +1,4 @@
-#  Copyright Christopher Kormanyos 2022 - 2024.
+#  Copyright Christopher Kormanyos 2022 - 2026.
 #  Distributed under the Boost Software License,
 #  Version 1.0. (See accompanying file LICENSE_1_0.txt
 #  or copy at http://www.boost.org/LICENSE_1_0.txt)
@@ -8,7 +8,7 @@
 # compiler flags for the target architecture
 # ------------------------------------------------------------------------------
 
-PATH_TOOLS_CC := $(PATH_TOOLS_MINGW)\local\llvm-17.0.2-riscv32\bin
+PATH_TOOLS_CC := $(PATH_TOOLS_MINGW)\local\llvm-19.1.7-riscv32\bin
 
 AR            := $(PATH_TOOLS_CC)\llvm-ar.exe
 AS            := $(PATH_TOOLS_CC)\clang++.exe
@@ -29,14 +29,15 @@ TGT_ALLFLAGS   = -O2                                            \
                  -falign-functions=4
 
 TGT_CFLAGS     = -std=c11                                       \
-                 -Wunsuffixed-float-constants                   \
                  $(TGT_ALLFLAGS)
 
 TGT_CXXFLAGS   = -std=c++23                                     \
                  -Wno-psabi                                     \
                  $(TGT_ALLFLAGS)
 
-TGT_INCLUDES  = -isystem $(PATH_APP)/util/STL
+TGT_INCLUDES   = -isystem $(PATH_APP)/util/STL
+TGT_INCLUDES  :=
+
 
 TGT_AFLAGS     =  $(TGT_ALLFLAGS)
 

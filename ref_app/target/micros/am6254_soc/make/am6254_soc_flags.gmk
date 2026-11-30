@@ -24,7 +24,6 @@ TGT_ALLFLAGS  = -O2                                                             
                 -mabi=lp64
 
 TGT_CFLAGS    = -std=c11                                                          \
-                -Wunsuffixed-float-constants                                      \
                 -Wno-psabi                                                        \
                 $(TGT_ALLFLAGS)
 

@@ -22,7 +22,6 @@ TGT_ALLFLAGS  = -O2                                            \
                 -falign-functions=4
 
 TGT_CFLAGS    = -std=c11                                       \
-                -Wunsuffixed-float-constants                   \
                 $(TGT_ALLFLAGS)
 
 TGT_CXXFLAGS  = -std=c++23                                     \
