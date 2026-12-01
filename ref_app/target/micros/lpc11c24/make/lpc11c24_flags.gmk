@@ -38,6 +38,5 @@ TGT_LDFLAGS   = -nostdlib                                      \
                 -nostartfiles                                  \
                 -Wl,--gc-sections                              \
                 -Wl,-Map,$(APP).map                            \
+                -Wl,--no-warn-rwx-segments                     \
                 -T $(LINKER_DEFINITION_FILE)
-
-IMAGE_FILE    = dummy.foo

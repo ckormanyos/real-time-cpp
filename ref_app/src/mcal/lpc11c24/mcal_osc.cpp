@@ -1,5 +1,5 @@
 ///////////////////////////////////////////////////////////////////////////////
-//  Copyright Christopher Kormanyos 2011 - 2018.
+//  Copyright Christopher Kormanyos 2011 - 2026.
 //  Copyright Joel Winarske 2019.
 //  Distributed under the Boost Software License,
 //  Version 1.0. (See accompanying file LICENSE_1_0.txt
@@ -30,8 +30,10 @@ void mcal::osc::init(const config_type*)
                                mcal::reg::syscon_pdruncfg_sysosc_pd_bpos>::bit_clr();
 
   // Wait for the system OSC to stabilize.
-  for(volatile std::uint_fast16_t i = UINT16_C(0); i < UINT16_C(0x100); ++i) {
-
+  for(std::uint_fast16_t nop_index { UINT16_C(0) };
+                         nop_index < UINT16_C(0x100);
+                         nop_index = static_cast<std::uint_fast16_t>(nop_index + 1U))
+  {
     // TBD: Can a bit or other hardware register
     // be used here as a condition to break the loop?
     mcal::cpu::nop();
