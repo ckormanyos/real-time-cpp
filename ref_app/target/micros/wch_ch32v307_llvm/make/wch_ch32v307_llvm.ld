@@ -1,5 +1,5 @@
 /*
- Copyright Christopher Kormanyos 2021 - 2024.
+ Copyright Christopher Kormanyos 2021 - 2026.
  Distributed under the Boost Software License,
  Version 1.0. (See accompanying file LICENSE_1_0.txt
  or copy at http://www.boost.org/LICENSE_1_0.txt)
@@ -9,7 +9,7 @@
 
 ENTRY(__my_startup)
 
-INPUT(libc_nano.a libm.a libclang_rt.builtins-riscv32.a)
+INPUT(libc_nano.a libm.a libclang_rt.builtins.a)
 
 OUTPUT_FORMAT("elf32-littleriscv", "elf32-littleriscv", "elf32-littleriscv")
 OUTPUT_ARCH(riscv)

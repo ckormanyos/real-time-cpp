@@ -28,7 +28,6 @@ TGT_ALLFLAGS  = -O2                                            \
                 --specs=nosys.specs
 
 TGT_CFLAGS    = -std=c23                                       \
-                -Wunsuffixed-float-constants                   \
                 $(TGT_ALLFLAGS)
 
 TGT_CXXFLAGS  = -std=c++23                                     \

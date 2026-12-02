@@ -68,7 +68,9 @@ extern "C"
 
   struct stat;
 
+  #if !defined(__clang__)
   int         fprintf             (FILE*, const char*, ... );
+  #endif
   void        abort               ()                        __attribute__((noreturn));
   int         atexit              (void (*)());
   int         at_quick_exit       (void (*)());
@@ -92,7 +94,9 @@ extern "C"
 
   // Implementations of patched functions.
 
+  #if !defined(__clang__)
   int         fprintf             (FILE*, const char*, ... )          { return -1; }
+  #endif
   void        abort               ()                                  { for(;;) { mcal::cpu::nop(); } }
   int         atexit              (void (*)())                        { return 0; }
   int         at_quick_exit       (void (*)())                        { return 0; }
@@ -166,7 +170,9 @@ namespace std
     return static_cast<std::size_t>(hash);
   }
 
+  #if !defined(__clang__)
   using ::fprintf;
+  #endif
 
   using ::atexit;
 }
