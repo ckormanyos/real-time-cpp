@@ -17,6 +17,8 @@
   public:
     virtual ~led_base() = default;
 
+    // On normal return, invert the LED state reported by state_is_on().
+    // Thread safety is implementation-specific.
     virtual auto toggle() -> void = 0;
 
     virtual auto state_is_on() const noexcept -> bool = 0; // NOLINT(modernize-use-nodiscard)

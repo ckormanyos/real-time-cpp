@@ -33,9 +33,15 @@ void crt::init_ram()
     std::size_t(  static_cast<const memory_aligned_type*>(static_cast<const void*>(&_data_end))
                 - static_cast<const memory_aligned_type*>(static_cast<const void*>(&_data_begin)));
 
+  #pragma GCC diagnostic push
+  #pragma GCC diagnostic ignored "-Warray-bounds"
+  #pragma GCC diagnostic push
+  #pragma GCC diagnostic ignored "-Wstringop-overflow"
   std::copy(static_cast<const memory_aligned_type*>(static_cast<const void*>(&_rom_data_begin)),
             static_cast<const memory_aligned_type*>(static_cast<const void*>(&_rom_data_begin)) + size_data,
             static_cast<      memory_aligned_type*>(static_cast<      void*>(&_data_begin)));
+  #pragma GCC diagnostic pop
+  #pragma GCC diagnostic pop
 
   // Clear the bss segment.
   std::fill(static_cast<memory_aligned_type*>(static_cast<void*>(&_bss_begin)),
