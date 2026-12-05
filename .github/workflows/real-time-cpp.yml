@@ -276,6 +276,54 @@ jobs:
           ./target/build/build.sh ${{ matrix.suite }} rebuild
           ls -la ./bin/ref_app.elf ./bin/ref_app.hex ./bin/ref_app.map ./bin/ref_app.s19
         working-directory: ./ref_app/
+  target-rx:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [ rx63n ]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: '0'
+      - name: update-tools
+        run: |
+          wget --no-check-certificate https://github.com/ckormanyos/gcc-rx-elf/releases/download/v16.2.0/gcc-16.2.0-rx-elf.tar.gz
+          tar -xzf gcc-16.2.0-rx-elf.tar.gz -C ${{ runner.workspace }}
+        working-directory: ./
+      - name: target-rx-${{ matrix.suite }}
+        run: |
+          PATH="${{ runner.workspace }}/gcc-16.2.0-rx-elf/bin:$PATH"
+          ./target/build/build.sh ${{ matrix.suite }} rebuild
+          ls -la ./bin/ref_app.elf ./bin/ref_app.hex ./bin/ref_app.map ./bin/ref_app.s19
+        working-directory: ./ref_app/
+  target-rl78:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [ rl78 ]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: '0'
+      - name: update-tools
+        run: |
+          wget --no-check-certificate https://github.com/ckormanyos/gcc-rl78-unknown-elf/releases/download/v16.2.0/gcc-16.2.0-rl78-unknown-elf.tar.gz
+          tar -xzf gcc-16.2.0-rl78-unknown-elf.tar.gz -C ${{ runner.workspace }}
+        working-directory: ./
+      - name: target-rl78-${{ matrix.suite }}
+        run: |
+          PATH="${{ runner.workspace }}/gcc-16.2.0-rl78-unknown-elf/bin:$PATH"
+          ./target/build/build.sh ${{ matrix.suite }} rebuild
+          ls -la ./bin/ref_app.elf ./bin/ref_app.hex ./bin/ref_app.map ./bin/ref_app.s19
+        working-directory: ./ref_app/
   target-xtensa32:
     runs-on: ubuntu-latest
     defaults:

@@ -17,14 +17,14 @@
   public:
     auto state_is_on() const noexcept -> bool override { return is_on; } // NOLINT(modernize-use-nodiscard)
 
-  protected:
-    constexpr led_boolean_state_base() = default;
-
     auto toggle() -> void override
     {
       // Toggle the LED state.
       set_is_on(!is_on);
     }
+
+  protected:
+    constexpr led_boolean_state_base() = default;
 
     auto set_is_on(const bool val) noexcept -> void { is_on = val; }
 

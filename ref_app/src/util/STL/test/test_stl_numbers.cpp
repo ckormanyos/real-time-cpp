@@ -62,25 +62,36 @@ auto local::test_stl_numbers_answer() -> bool
   using namespace std::numbers;
   using detail::float_type;
 
-  // Evaluates to 1 + (1 + 2 + 1 + 1) = 6.00000000F
-  const auto x =   std::sqrt(inv_pi_v<float_type>) / inv_sqrtpi_v<float_type>
-                 + (
-                       std::log(std::exp2(log2e_v<float_type>))
-                     + 2.0F
-                     + sqrt3_v<float_type> * inv_sqrt3_v<float_type>
-                     + std::exp(0.0F)
+  // A mixture of constants gives approximately 5.9945.
+  const auto x =   pi_v<float_type>
+                 + e_v<float_type>
+                 + std::log(phi_v<float_type>)
+                 - std::log(sqrt2_v<float_type>);
+
+  // A different mixture gives approximately 7.0065.
+  const auto v =   (sqrt2_v<float_type> * pi_v<float_type>)
+                 + e_v<float_type>
+                 - (
+                       (
+                             (1.0F - (float_type { 1 } / sqrt2_v<float_type>))
+                           + ((sqrt2_v<float_type> - float_type { 1 }) / static_cast<float_type>(14.5L))
+                       )
+                     * std::log(phi_v<float_type>)
                    );
 
-  // Evaluates to 1 + 2 + 1 + 2 - (-1) = 7.00000000F
-  const auto v =   phi_v<float_type> * (phi_v<float_type> - 1.0F)
-                 + 1.0F / std::log2(sqrt2_v<float_type>)
-                 + log10e_v<float_type> * ln10_v<float_type>
-                 + std::pow(e_v<float_type>, ln2_v<float_type>)
-                 - std::cos(pi_v<float_type>);
+  // The product (the_answer) should be around 42.0004...
+  // Thereby, it is ever so slightly higher than 42 and
+  // is expected to  cast to integral 42.
 
-  const int the_answer { static_cast<int>(x * v) };
+  const float_type product { x * v };
 
-  const bool result_the_answer_is_ok { (the_answer == 42) };
+  const int the_answer { static_cast<int>(product) };
+
+  const bool result_the_answer_is_ok
+  {
+       (the_answer == 42)
+    && (std::fabs(product - float_type { 42 }) < static_cast<float_type>(0.001L))
+  };
 
   return result_the_answer_is_ok;
 }
