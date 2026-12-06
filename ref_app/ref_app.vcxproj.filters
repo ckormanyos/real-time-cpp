@@ -293,6 +293,9 @@
     <Filter Include="src\mcal\v850es_jg3">
       <UniqueIdentifier>{8e53b3f3-75d7-4f06-923e-237c9c103735}</UniqueIdentifier>
     </Filter>
+    <Filter Include="src\mcal\rh850_f1l">
+      <UniqueIdentifier>{a4c3a434-de51-4509-a6da-08d5aca622c3}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\app\led\app_led.cpp">
@@ -1419,6 +1422,9 @@
     </ClCompile>
     <ClCompile Include="src\mcal\v850es_jg3\mcal_wdg.cpp">
       <Filter>src\mcal\v850es_jg3</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mcal\rh850_f1l\mcal_cpu.cpp">
+      <Filter>src\mcal\rh850_f1l</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -3212,6 +3218,9 @@
     </ClInclude>
     <ClInclude Include="src\mcal\v850es_jg3\mcal_wdg.h">
       <Filter>src\mcal\v850es_jg3</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mcal\rh850_f1l\mcal_cpu.h">
+      <Filter>src\mcal\rh850_f1l</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

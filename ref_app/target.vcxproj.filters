@@ -367,6 +367,30 @@
     <Filter Include="micros\v850es_jg3\startup">
       <UniqueIdentifier>{9e52b1bf-fd57-474f-91d6-677c425f54e9}</UniqueIdentifier>
     </Filter>
+    <Filter Include="micros\rh850_f1l">
+      <UniqueIdentifier>{9b0bffd0-32aa-4c72-804f-d27d58736ac2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="micros\rh850_f1l\make">
+      <UniqueIdentifier>{0c2109a7-5b34-4b2c-b2cb-cb098ced0367}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="micros\rh850_f1l\startup">
+      <UniqueIdentifier>{f437fedc-1c6a-40eb-bc24-1a6454bfdd56}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="micros\rh850_f1l\startup\Appli">
+      <UniqueIdentifier>{8036988c-99ed-4ed9-8804-7e2cafd76ee8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="micros\rh850_f1l\startup\StdLib">
+      <UniqueIdentifier>{9f445d1f-8667-40c1-bb4e-743005ec3f93}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="micros\rh850_f1l\startup\Startup">
+      <UniqueIdentifier>{f54ca36d-bbef-49b0-82c7-f14c149a5963}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="micros\rh850_f1l\startup\Mcal">
+      <UniqueIdentifier>{b8ad076e-0fbf-4c59-859d-a1aa353c6c25}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="micros\rh850_f1l\startup\StdLib\printf">
+      <UniqueIdentifier>{37833f98-d54d-44aa-a8ec-29068f3a2cb1}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <None Include="target\app\make\app_files.gmk">
@@ -828,6 +852,24 @@
     <None Include="target\micros\v850es_jg3\startup\intvect.s">
       <Filter>micros\v850es_jg3\startup</Filter>
     </None>
+    <None Include="target\micros\rh850_f1l\make\rh850_f1l_flags.gmk">
+      <Filter>micros\rh850_f1l\make</Filter>
+    </None>
+    <None Include="target\micros\rh850_f1l\make\rh850_f1l.ld">
+      <Filter>micros\rh850_f1l\make</Filter>
+    </None>
+    <None Include="target\micros\rh850_f1l\make\rh850_f1l_files.gmk">
+      <Filter>micros\rh850_f1l\make</Filter>
+    </None>
+    <None Include="target\micros\rh850_f1l\startup\Startup\boot.s">
+      <Filter>micros\rh850_f1l\startup\Startup</Filter>
+    </None>
+    <None Include="target\micros\rh850_f1l\startup\Startup\exceptvect.s">
+      <Filter>micros\rh850_f1l\startup\Startup</Filter>
+    </None>
+    <None Include="target\micros\rh850_f1l\startup\Startup\intvect.s">
+      <Filter>micros\rh850_f1l\startup\Startup</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Target\Micros\AVR\Startup\int_vect.cpp">
@@ -1190,6 +1232,24 @@
     <ClCompile Include="target\micros\v850es_jg3\startup\Startup.c">
       <Filter>micros\v850es_jg3\startup</Filter>
     </ClCompile>
+    <ClCompile Include="target\micros\rh850_f1l\startup\Appli\main.c">
+      <Filter>micros\rh850_f1l\startup\Appli</Filter>
+    </ClCompile>
+    <ClCompile Include="target\micros\rh850_f1l\startup\Mcal\ostm.c">
+      <Filter>micros\rh850_f1l\startup\Mcal</Filter>
+    </ClCompile>
+    <ClCompile Include="target\micros\rh850_f1l\startup\Mcal\pll.c">
+      <Filter>micros\rh850_f1l\startup\Mcal</Filter>
+    </ClCompile>
+    <ClCompile Include="target\micros\rh850_f1l\startup\Startup\Startup.c">
+      <Filter>micros\rh850_f1l\startup\Startup</Filter>
+    </ClCompile>
+    <ClCompile Include="target\micros\rh850_f1l\startup\StdLib\StdLib.c">
+      <Filter>micros\rh850_f1l\startup\StdLib</Filter>
+    </ClCompile>
+    <ClCompile Include="target\micros\rh850_f1l\startup\StdLib\printf\printf.c">
+      <Filter>micros\rh850_f1l\startup\StdLib\printf</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Text Include="target\micros\bcm2835_raspi_b\startup\SD_CARD\PiZero\config.txt">
@@ -1208,6 +1268,12 @@
     </ClInclude>
     <ClInclude Include="target\micros\am6254_soc\Code\Startup\Core\a53\gic-500.h">
       <Filter>micros\am6254_soc\Code\Startup\Core\a53</Filter>
+    </ClInclude>
+    <ClInclude Include="target\micros\rh850_f1l\startup\StdLib\printf\printf.h">
+      <Filter>micros\rh850_f1l\startup\StdLib\printf</Filter>
+    </ClInclude>
+    <ClInclude Include="target\micros\rh850_f1l\startup\StdLib\printf\printf_config.h">
+      <Filter>micros\rh850_f1l\startup\StdLib\printf</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

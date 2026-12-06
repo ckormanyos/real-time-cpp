@@ -1,0 +1,23 @@
+///////////////////////////////////////////////////////////////////////////////
+//  Copyright Christopher Kormanyos 2026.
+//  Distributed under the Boost Software License,
+//  Version 1.0. (See accompanying file LICENSE_1_0.txt
+//  or copy at http://www.boost.org/LICENSE_1_0.txt)
+//
+
+#ifndef MCAL_CPU_2026_12_07_H
+  #define MCAL_CPU_2026_12_07_H
+
+  #define MY_PROGMEM
+
+  namespace mcal { namespace cpu {
+
+  inline void init() { }
+
+  inline void post_init() { }
+
+  inline void nop() { asm volatile("nop"); }
+
+  } } // namespace mcal::cpu
+
+#endif // MCAL_CPU_2026_12_07_H

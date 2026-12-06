@@ -1,0 +1,52 @@
+#
+#  Copyright Christopher Kormanyos 2026.
+#  Distributed under the Boost Software License,
+#  Version 1.0. (See accompanying file LICENSE_1_0.txt
+#  or copy at http://www.boost.org/LICENSE_1_0.txt)
+#
+
+# ------------------------------------------------------------------------------
+# compiler flags for the target architecture
+# ------------------------------------------------------------------------------
+
+GCC_VERSION   = 16.2.0
+GCC_TARGET    = v850-unknown-elf
+GCC_PREFIX    = v850-unknown-elf
+
+TGT_SUFFIX    = elf
+
+TGT_ALLFLAGS  = -O2                                            \
+                -mv850e3v5                                     \
+                -mtda=0                                        \
+                -msda=0                                        \
+                -Wl,--defsym=__gp=0                            \
+                -Wl,--defsym=__ep=0                            \
+                -falign-functions=4                            \
+                -fomit-frame-pointer                           \
+                -finline-functions                             \
+                -finline-limit=32
+
+TGT_CFLAGS    = -std=c23                                       \
+                $(TGT_ALLFLAGS)
+
+TGT_CXXFLAGS  = -std=c++23                                     \
+                $(TGT_ALLFLAGS)
+
+TGT_INCLUDES  = $(PATH_TGT)                                    \
+                $(PATH_TGT)/startup/Appli                      \
+                $(PATH_TGT)/startup/Mcal                       \
+                $(PATH_TGT)/startup/Startup                    \
+                $(PATH_TGT)/startup/StdLib/printf              \
+                $(PATH_TGT)/startup/StdLib
+
+
+TGT_INCLUDES := -isystem $(PATH_APP)/util/STL
+TGT_INCLUDES :=
+
+TGT_AFLAGS    =
+
+TGT_LDFLAGS   = -nostdlib                                      \
+                -nostartfiles                                  \
+                -Wl,--gc-sections                              \
+                -Wl,-Map,$(APP).map                            \
+                -T $(LINKER_DEFINITION_FILE)
