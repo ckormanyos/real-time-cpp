@@ -260,7 +260,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [ v850es_jg3 ]
+        suite: [ v850es_jg3, rh850_f1l ]
     steps:
       - uses: actions/checkout@v7
         with:
