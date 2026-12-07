@@ -1,5 +1,5 @@
 ///////////////////////////////////////////////////////////////////////////////
-//  Copyright Christopher Kormanyos 2007 - 2025.
+//  Copyright Christopher Kormanyos 2007 - 2026.
 //  Distributed under the Boost Software License,
 //  Version 1.0. (See accompanying file LICENSE_1_0.txt
 //  or copy at http://www.boost.org/LICENSE_1_0.txt)
@@ -33,13 +33,11 @@ auto __vector_16() -> void
   // Increment the 64-bit system tick with 0x100, representing 256 [(1/2) us].
   // This is basically the roll-over of the 8-bit timer0 at 2MHz each 128us.
 
-  const auto new_tick =
+  mcal_gpt_system_tick =
     static_cast<mcal::gpt::value_type>
     (
       mcal_gpt_system_tick + static_cast<std::uint16_t>(UINT16_C(0x100))
     );
-
-  mcal_gpt_system_tick = new_tick;
 }
 
 auto mcal::gpt::init(const config_type*) -> void
@@ -78,7 +76,12 @@ auto mcal::gpt::secure::get_time_elapsed() -> mcal::gpt::value_type
 
     const auto t0_tick_is_consistent = (t0_cnt_2 >= t0_cnt_1);
 
-    // Perform the consistency check.
+    // Perform the consistency check. If t0_cnt_2 >= t0_cnt_1, the timer did not
+    // wrap between the two counter reads, so the function returns the tick base
+    // and the count sampled at t0_cnt_1. If t0_cnt_2 < t0_cnt_1, the timer wrapped.
+    // The function discards the first tick reading and combines the current tick
+    // base with the post-wrap count.
+
     const auto consistent_half_microsecond_tick =
       static_cast<value_type>
       (

@@ -24,8 +24,6 @@ namespace
     return is_init;
   }
 
-  constexpr std::uint16_t timer7_frequency_khz = UINT16_C(24);
-  constexpr std::uint32_t timer7_reload_value  = static_cast<std::uint32_t>(UINT32_C(0x10000) * static_cast<std::uint32_t>(timer7_frequency_khz));
 }
 
 extern "C" void __vector_timer7();
@@ -135,12 +133,12 @@ mcal::gpt::value_type mcal::gpt::secure::get_time_elapsed()
     typedef std::uint32_t timer_register_type;
 
     // Do the first read of the dmtimer7 counter and the system tick.
-    const timer_register_type tim7_cnt_1   = timer7_reload_value + mcal::reg::reg_access_static<timer_address_type, timer_register_type, mcal::reg::dmtimer7::tcrr>::reg_get();
+    const timer_register_type tim7_cnt_1   = mcal::reg::reg_access_static<timer_address_type, timer_register_type, mcal::reg::dmtimer7::tcrr>::reg_get();
     while(mcal::reg::reg_access_static<std::uint32_t, std::uint32_t, mcal::reg::dmtimer7::twps, UINT32_C(1)>::bit_get()) { mcal::cpu::nop(); }
     const mcal::gpt::value_type sys_tick_1 = mcal_gpt_system_tick;
 
     // Do the second read of the dmtimer7 counter.
-    const timer_register_type tim7_cnt_2   = timer7_reload_value + mcal::reg::reg_access_static<timer_address_type, timer_register_type, mcal::reg::dmtimer7::tcrr>::reg_get();
+    const timer_register_type tim7_cnt_2   = mcal::reg::reg_access_static<timer_address_type, timer_register_type, mcal::reg::dmtimer7::tcrr>::reg_get();
     while(mcal::reg::reg_access_static<std::uint32_t, std::uint32_t, mcal::reg::dmtimer7::twps, UINT32_C(1)>::bit_get()) { mcal::cpu::nop(); }
 
     // Perform the consistency check.

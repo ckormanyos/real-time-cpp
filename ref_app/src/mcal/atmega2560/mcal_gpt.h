@@ -1,5 +1,5 @@
 ///////////////////////////////////////////////////////////////////////////////
-//  Copyright Christopher Kormanyos 2007 - 2025.
+//  Copyright Christopher Kormanyos 2007 - 2026.
 //  Distributed under the Boost Software License,
 //  Version 1.0. (See accompanying file LICENSE_1_0.txt
 //  or copy at http://www.boost.org/LICENSE_1_0.txt)
@@ -14,14 +14,14 @@
   {
     namespace gpt
     {
-      typedef void          config_type;
-      typedef std::uint64_t value_type;
+      using config_type = void;
+      using value_type = std::uint64_t;
 
-      void init(const config_type*);
+      auto init(const config_type*) -> void;
 
       struct secure final
       {
-        static value_type get_time_elapsed();
+        static auto get_time_elapsed() -> value_type;
       };
     }
   }

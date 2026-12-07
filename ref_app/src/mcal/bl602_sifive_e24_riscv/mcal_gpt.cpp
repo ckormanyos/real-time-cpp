@@ -1,5 +1,5 @@
 ///////////////////////////////////////////////////////////////////////////////
-//  Copyright Christopher Kormanyos 2007 - 2025.
+//  Copyright Christopher Kormanyos 2007 - 2026.
 //  Distributed under the Boost Software License,
 //  Version 1.0. (See accompanying file LICENSE_1_0.txt
 //  or copy at http://www.boost.org/LICENSE_1_0.txt)
@@ -8,6 +8,7 @@
 #include <mcal_gpt.h>
 #include <mcal_reg.h>
 
+#include <util/utility/util_attribute.h>
 #include <util/utility/util_noncopyable.h>
 
 namespace
@@ -36,7 +37,19 @@ namespace
 
     static auto read_clic_timer64() -> std::uint64_t
     {
-      return mcal::reg::reg_access_static<std::uintptr_t, std::uint64_t, mcal::reg::clic_mtime>::reg_get();
+      std::uint32_t time_hi_1;
+      std::uint32_t time_lo;
+      std::uint32_t time_hi_2;
+
+      do
+      {
+        time_hi_1 = mcal::reg::reg_access_static<std::uintptr_t, std::uint32_t, mcal::reg::clic_mtime + UINT32_C(4)>::reg_get();
+        time_lo   = mcal::reg::reg_access_static<std::uintptr_t, std::uint32_t, mcal::reg::clic_mtime>::reg_get();
+        time_hi_2 = mcal::reg::reg_access_static<std::uintptr_t, std::uint32_t, mcal::reg::clic_mtime + UINT32_C(4)>::reg_get();
+      }
+      while(time_hi_1 != time_hi_2);
+
+      return (static_cast<std::uint64_t>(time_hi_1) << 32U) | time_lo;
     }
 
     static auto get_consistent_microsecond_tick() -> std::uint64_t
@@ -49,25 +62,7 @@ namespace
       // starts up, the system tick timer will have already increased
       // to some non-zero value represented here by initial_count.
 
-      // Return the system tick using a multiple read to ensure data consistency.
-
-      const volatile std::uint64_t time_first  { read_clic_timer64() };
-      const volatile std::uint64_t time_second { read_clic_timer64() };
-
-      const bool
-        is_steady
-        {
-          (static_cast<std::uint32_t>(time_second) >= static_cast<std::uint32_t>(time_first))
-        };
-
-      const std::uint64_t
-        consistent_tick
-        {
-          static_cast<std::uint64_t>
-          (
-            is_steady ? time_first : read_clic_timer64()
-          )
-        };
+      const std::uint64_t consistent_tick { read_clic_timer64() };
 
       return
         static_cast<std::uint64_t>
@@ -80,7 +75,7 @@ namespace
 
   std::uint64_t mcal_gpt_system_tick::initial_count { };
 
-  auto gpt_is_initialized() -> bool& __attribute__((used, noinline));
+  auto gpt_is_initialized() -> bool& ATTRIBUTE(used, noinline);
 
   auto gpt_is_initialized() -> bool&
   {
@@ -109,14 +104,12 @@ void mcal::gpt::init(const config_type*)
 
 mcal::gpt::value_type mcal::gpt::secure::get_time_elapsed()
 {
-  const std::uint64_t
-    elapsed
-    {
+  return
+    static_cast<mcal::gpt::value_type>
+    (
       static_cast<std::uint64_t>
       (
         gpt_is_initialized() ? mcal_gpt_system_tick::get_tick() : UINT64_C(0)
       )
-    };
-
-  return mcal::gpt::value_type(elapsed);
+    );
 }

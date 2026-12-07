@@ -1,5 +1,5 @@
 ﻿///////////////////////////////////////////////////////////////////////////////
-//  Copyright Christopher Kormanyos 2022 - 2025.
+//  Copyright Christopher Kormanyos 2022 - 2026.
 //  Distributed under the Boost Software License,
 //  Version 1.0. (See accompanying file LICENSE_1_0.txt
 //  or copy at http://www.boost.org/LICENSE_1_0.txt)
@@ -142,7 +142,11 @@
           )
         );
 
-      // Perform the consistency check.
+      // Perform the consistency check. If sys_tick_counter_2 >= sys_tick_counter_1,
+      // the counter did not reload between reads, so the first software-tick snapshot
+      // pairs with the first counter sample. If it is smaller, a reload occurred.
+      // In this case, the code discards the first snapshot and rereads the software
+      // tick to pair with the second counter sample.
 
       const std::uint64_t
         sys_tick_consistent_value

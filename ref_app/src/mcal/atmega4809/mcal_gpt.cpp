@@ -1,5 +1,5 @@
 ///////////////////////////////////////////////////////////////////////////////
-//  Copyright Christopher Kormanyos 2021.
+//  Copyright Christopher Kormanyos 2021 - 2026.
 //  Distributed under the Boost Software License,
 //  Version 1.0. (See accompanying file LICENSE_1_0.txt
 //  or copy at http://www.boost.org/LICENSE_1_0.txt)
@@ -8,25 +8,35 @@
 #include <mcal_gpt.h>
 #include <mcal_reg.h>
 
+#include <util/utility/util_attribute.h>
+
 namespace
 {
   // The one (and only one) system tick.
   volatile std::uint64_t mcal_gpt_system_tick;
 
-  bool& gpt_is_initialized() __attribute__((used, noinline));
+  auto gpt_is_initialized() -> bool& ATTRIBUTE(used, noinline);
 
-  bool& gpt_is_initialized()
+  auto gpt_is_initialized() -> bool&
   {
     static bool is_init = bool();
 
     return is_init;
   }
+
+  auto read_rtc_count() -> std::uint16_t
+  {
+    const auto rtc_cnt_lo = mcal::reg::reg_access_static<std::uint16_t, std::uint8_t, mcal::reg::rtc_cnt>::reg_get();
+    const auto rtc_cnt_hi = mcal::reg::reg_access_static<std::uint16_t, std::uint8_t, mcal::reg::rtc_cnt + 1U>::reg_get();
+
+    return static_cast<std::uint16_t>((static_cast<std::uint16_t>(rtc_cnt_hi) << 8U) | rtc_cnt_lo);
+  }
 }
 
 extern "C"
-void __vector_3() __attribute__((signal, used, externally_visible));
+auto __vector_3() -> void ATTRIBUTE(signal, used, externally_visible);
 
-void __vector_3()
+auto __vector_3() -> void
 {
   // The real-time counter's count register has overflowed
   // the software-set period of 0x01FF (512 ticks).
@@ -45,7 +55,7 @@ void __vector_3()
   mcal_gpt_system_tick = new_tick;
 }
 
-void mcal::gpt::init(const config_type*)
+auto mcal::gpt::init(const config_type*) -> void
 {
   if(!gpt_is_initialized())
   {
@@ -128,36 +138,46 @@ void mcal::gpt::init(const config_type*)
   }
 }
 
-mcal::gpt::value_type mcal::gpt::secure::get_time_elapsed()
+auto mcal::gpt::secure::get_time_elapsed() -> mcal::gpt::value_type
 {
   if(gpt_is_initialized())
   {
     // Return the system tick using a multiple read to ensure data consistency.
 
     // Do the first read of the real-time counter's cnt register and the system tick.
-    const std::uint8_t  rtc_cnt_1  = mcal::reg::reg_access_static<std::uint16_t, std::uint8_t, mcal::reg::rtc_cnt + 0U>::reg_get();
+    const std::uint16_t rtc_cnt_1  = read_rtc_count();
     const std::uint64_t sys_tick_1 = mcal_gpt_system_tick;
 
     // Do the second read of the real-time counter's cnt register.
-    const std::uint8_t  rtc_cnt_2  = mcal::reg::reg_access_static<std::uint16_t, std::uint8_t, mcal::reg::rtc_cnt + 0U>::reg_get();
+    const std::uint16_t rtc_cnt_2  = read_rtc_count();
 
     // Perform the consistency check.
     std::uint64_t consistent_microsecond_tick;
 
     if(rtc_cnt_2 >= rtc_cnt_1)
     {
-      const std::uint32_t low_part = (std::uint32_t) ((std::uint32_t) (rtc_cnt_1 * (std::uint32_t) 15625U) + 256U) / 512U;
+      const std::uint32_t low_part =
+        static_cast<std::uint32_t>
+        (
+            static_cast<std::uint32_t>(rtc_cnt_1 * static_cast<std::uint32_t>(15625U))
+          + 256U
+        ) / 512U;
 
-      consistent_microsecond_tick = sys_tick_1 | low_part;
+      consistent_microsecond_tick = sys_tick_1 + low_part;
     }
     else
     {
-      const std::uint32_t low_part = (std::uint32_t) ((std::uint32_t) (rtc_cnt_2 * (std::uint32_t) 15625U) + 256U) / 512U;
+      const std::uint32_t low_part =
+        static_cast<std::uint32_t>
+        (
+            static_cast<std::uint32_t>(rtc_cnt_2 * static_cast<std::uint32_t>(15625U))
+          + 256U
+        ) / 512U;
 
-      consistent_microsecond_tick = mcal_gpt_system_tick | low_part;
+      consistent_microsecond_tick = mcal_gpt_system_tick + low_part;
     }
 
-    return (mcal::gpt::value_type) consistent_microsecond_tick;
+    return static_cast<mcal::gpt::value_type>(consistent_microsecond_tick);
   }
   else
   {

@@ -5,22 +5,22 @@
 //  or copy at http://www.boost.org/LICENSE_1_0.txt)
 //
 
-#ifndef MCAL_WDT_2010_04_10_H_
-  #define MCAL_WDT_2010_04_10_H_
+#ifndef MCAL_WDT_2010_04_10_H
+  #define MCAL_WDT_2010_04_10_H
 
   namespace mcal
   {
     namespace wdg
     {
-      typedef void config_type;
+      using config_type = void;
 
-      void init(const config_type*);
+      auto init(const config_type*) -> void;
 
       struct secure final
       {
-        static void trigger() { asm volatile("wdr"); }
+        static auto trigger() -> void;
       };
     }
   }
 
-#endif // MCAL_WDT_2010_04_10_H_
+#endif // MCAL_WDT_2010_04_10_H

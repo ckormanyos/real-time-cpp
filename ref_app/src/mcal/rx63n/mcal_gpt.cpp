@@ -1,5 +1,5 @@
 ///////////////////////////////////////////////////////////////////////////////
-//  Copyright Christopher Kormanyos 2007 - 2015.
+//  Copyright Christopher Kormanyos 2007 - 2026.
 //  Distributed under the Boost Software License,
 //  Version 1.0. (See accompanying file LICENSE_1_0.txt
 //  or copy at http://www.boost.org/LICENSE_1_0.txt)
@@ -8,12 +8,14 @@
 #include <mcal_gpt.h>
 #include <mcal_reg.h>
 
+#include <util/utility/util_attribute.h>
+
 namespace
 {
   // The one (and only one) system tick.
   volatile mcal::gpt::value_type mcal_gpt_system_tick;
 
-  bool& gpt_is_initialized() __attribute__((used, noinline));
+  bool& gpt_is_initialized() ATTRIBUTE(used, noinline);
 
   bool& gpt_is_initialized()
   {
@@ -23,7 +25,7 @@ namespace
   }
 }
 
-extern "C" void __tmr0_ovi_irq() __attribute__((interrupt, used, externally_visible));
+extern "C" void __tmr0_ovi_irq() ATTRIBUTE(interrupt, used, externally_visible);
 
 void __tmr0_ovi_irq()
 {
