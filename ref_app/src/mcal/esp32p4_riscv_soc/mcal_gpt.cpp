@@ -22,6 +22,23 @@ namespace
 
   auto gpt_is_initialized_core0() -> bool& { static bool is_init { }; return is_init; }
   auto gpt_is_initialized_core1() -> bool& { static bool is_init { }; return is_init; }
+
+  auto read_consistent_mtime() -> std::uint64_t
+  {
+    std::uint32_t mtime_hi_1;
+    std::uint32_t mtime_lo;
+    std::uint32_t mtime_hi_2;
+
+    do
+    {
+      mtime_hi_1 = mcal::reg::reg_access_static<std::uint32_t, std::uint32_t, mcal::reg::clint_mtimeh>::reg_get();
+      mtime_lo   = mcal::reg::reg_access_static<std::uint32_t, std::uint32_t, mcal::reg::clint_mtime>::reg_get();
+      mtime_hi_2 = mcal::reg::reg_access_static<std::uint32_t, std::uint32_t, mcal::reg::clint_mtimeh>::reg_get();
+    }
+    while(mtime_hi_1 != mtime_hi_2);
+
+    return (static_cast<std::uint64_t>(mtime_hi_1) << 32U) | mtime_lo;
+  }
 }
 
 auto mcal::gpt::init(const config_type*) -> void
@@ -47,16 +64,7 @@ auto mcal::gpt::secure::get_time_elapsed() -> mcal::gpt::value_type
 
   if(gpt_is_initialized_core0())
   {
-    const std::uint64_t tick_unscaled_01 { mcal::reg::reg_access_static<std::uint32_t, std::uint64_t, mcal::reg::clint_mtime>::reg_get() };
-    const std::uint64_t tick_unscaled_02 { mcal::reg::reg_access_static<std::uint32_t, std::uint64_t, mcal::reg::clint_mtime>::reg_get() };
-
-    tick_unscaled =
-      static_cast<std::uint64_t>
-      (
-        (static_cast<std::uint32_t>(tick_unscaled_02) > static_cast<std::uint32_t>(tick_unscaled_01))
-          ? tick_unscaled_01
-          : mcal::reg::reg_access_static<std::uint32_t, std::uint64_t, mcal::reg::clint_mtime>::reg_get()
-      );
+    tick_unscaled = read_consistent_mtime();
 
     tick_unscaled = static_cast<std::uint64_t>(static_cast<std::uint64_t>(tick_unscaled + 160U) / 320U);
   }
@@ -70,16 +78,7 @@ auto mcal::gpt::secure::get_time_elapsed_core1() -> mcal::gpt::value_type
 
   if(gpt_is_initialized_core1())
   {
-    const std::uint64_t tick_unscaled_01 { mcal::reg::reg_access_static<std::uint32_t, std::uint64_t, mcal::reg::clint_mtime>::reg_get() };
-    const std::uint64_t tick_unscaled_02 { mcal::reg::reg_access_static<std::uint32_t, std::uint64_t, mcal::reg::clint_mtime>::reg_get() };
-
-    tick_unscaled =
-      static_cast<std::uint64_t>
-      (
-        (static_cast<std::uint32_t>(tick_unscaled_02) > static_cast<std::uint32_t>(tick_unscaled_01))
-          ? tick_unscaled_01
-          : mcal::reg::reg_access_static<std::uint32_t, std::uint64_t, mcal::reg::clint_mtime>::reg_get()
-      );
+    tick_unscaled = read_consistent_mtime();
 
     tick_unscaled = static_cast<std::uint64_t>(static_cast<std::uint64_t>(tick_unscaled + 160U) / 320U);
   }

@@ -61,8 +61,8 @@ namespace
 
       // Perform a consistency check.
       const mcal::gpt::value_type consistent_microsecond_tick =
-        ((clo_2 > clo_1) ? util::make_long(clo_1, chi_1)
-                         : util::make_long(clo_2, hi()));
+        ((clo_2 >= clo_1) ? util::make_long(clo_1, chi_1)
+                          : util::make_long(clo_2, hi()));
 
       return consistent_microsecond_tick;
     }
