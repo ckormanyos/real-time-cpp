@@ -1,19 +1,20 @@
 ///////////////////////////////////////////////////////////////////////////////
-//  Copyright Christopher Kormanyos 2007 - 2015.
+//  Copyright Christopher Kormanyos 2007 - 2026.
 //  Copyright Joel Winarske 2019.
 //  Distributed under the Boost Software License,
 //  Version 1.0. (See accompanying file LICENSE_1_0.txt
 //  or copy at http://www.boost.org/LICENSE_1_0.txt)
 //
 
-#include <array>
-#include <cstddef>
-#include <cstdint>
 #include <mcal_config.h>
 #include <mcal_gpt.h>
 #include <mcal_reg.h>
 #include <mcal_irq.h>
 #include <mcal_osc.h>
+
+#include <array>
+#include <cstddef>
+#include <cstdint>
 
 namespace
 {
@@ -34,8 +35,10 @@ extern "C" void __sys_tick_handler() __attribute__((interrupt));
 
 extern "C" void __sys_tick_handler()
 {
-  // Update 64-bit counter with microsecond count.
-  mcal_gpt_system_tick += mcal::config::systick_inc;
+  // Update the 64-bit counter (having type mcal::gpt::value_type)
+  // with the microsecond count.
+
+  mcal_gpt_system_tick = static_cast<mcal::gpt::value_type>(mcal_gpt_system_tick + mcal::config::systick_inc);
 }
 
 void mcal::gpt::init(const config_type*)
