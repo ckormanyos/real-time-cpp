@@ -239,7 +239,8 @@ C_INCLUDES = $(TGT_INCLUDES)                    \
 
 ifeq ($(WARN_FLAGS),)
 
-WARN_FLAGS =  -Wall                             \
+WARN_FLAGS =  -Werror                           \
+              -Wall                             \
               -Wextra                           \
               -Wpedantic                        \
               -Wmain                            \
